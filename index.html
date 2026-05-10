@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centex Work Done Right — Waco & Temple, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+–black: #111;
+–white: #f5f2eb;
+–cream: #f0ead8;
+–yellow: #e8c84a;
+–dark-yellow: #c9a828;
+–rust: #c44b2b;
+–dark: #1a1814;
+–mid: #3d3a32;
+–muted: #7a7568;
+–border: rgba(0,0,0,0.12);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: ‘DM Sans’, sans-serif;
+background: var(–cream);
+color: var(–dark);
+line-height: 1.6;
+overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+position: sticky; top: 0; z-index: 100;
+background: var(–dark);
+display: flex; align-items: center; justify-content: space-between;
+padding: 0.85rem 2rem;
+border-bottom: 3px solid var(–yellow);
+}
+
+.nav-logo {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 1.6rem;
+color: var(–yellow);
+letter-spacing: 0.04em;
+}
+
+.nav-logo span { color: var(–white); }
+
+.nav-links {
+display: flex; gap: 2rem; list-style: none;
+}
+
+.nav-links a {
+color: var(–white);
+text-decoration: none;
+font-size: 0.85rem;
+font-weight: 500;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(–yellow); }
+
+.nav-cta {
+background: var(–yellow);
+color: var(–dark) !important;
+padding: 0.5rem 1.25rem;
+border-radius: 4px;
+font-weight: 600 !important;
+}
+
+/* ─── HERO ─── */
+.hero {
+background: var(–dark);
+min-height: 88vh;
+display: grid;
+grid-template-columns: 1fr 1fr;
+align-items: center;
+gap: 0;
+overflow: hidden;
+position: relative;
+}
+
+.hero::before {
+content: ‘’;
+position: absolute; inset: 0;
+background: repeating-linear-gradient(
+-45deg,
+transparent,
+transparent 40px,
+rgba(232,200,74,0.03) 40px,
+rgba(232,200,74,0.03) 41px
+);
+}
+
+.hero-text {
+padding: 5rem 3rem 5rem 4rem;
+position: relative; z-index: 1;
+}
+
+.hero-tag {
+display: inline-block;
+background: var(–rust);
+color: var(–white);
+font-size: 0.72rem;
+font-weight: 600;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+padding: 0.3rem 0.8rem;
+border-radius: 2px;
+margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(3.5rem, 6vw, 6rem);
+color: var(–white);
+line-height: 0.95;
+letter-spacing: 0.02em;
+margin-bottom: 1.5rem;
+}
+
+.hero h1 em {
+font-style: normal;
+color: var(–yellow);
+display: block;
+}
+
+.hero-sub {
+color: rgba(245,242,235,0.82);
+font-size: 1.05rem;
+max-width: 420px;
+margin-bottom: 2.5rem;
+font-weight: 300;
+}
+
+.hero-btns {
+display: flex; gap: 1rem; flex-wrap: wrap;
+}
+
+.btn-primary {
+background: var(–yellow);
+color: var(–dark);
+padding: 0.85rem 2rem;
+border-radius: 4px;
+font-weight: 600;
+text-decoration: none;
+font-size: 0.95rem;
+transition: background 0.2s, transform 0.15s;
+display: inline-block;
+}
+
+.btn-primary:hover { background: var(–dark-yellow); transform: translateY(-1px); }
+
+.btn-outline {
+border: 1.5px solid rgba(245,242,235,0.35);
+color: var(–white);
+padding: 0.85rem 2rem;
+border-radius: 4px;
+font-weight: 500;
+text-decoration: none;
+font-size: 0.95rem;
+transition: border-color 0.2s, background 0.2s;
+display: inline-block;
+}
+
+.btn-outline:hover { border-color: var(–yellow); background: rgba(232,200,74,0.08); }
+
+.hero-visual {
+position: relative;
+height: 100%;
+min-height: 88vh;
+display: flex; align-items: stretch;
+}
+
+.hero-image-stack {
+width: 100%;
+display: grid;
+grid-template-rows: 1fr 1fr;
+gap: 3px;
+}
+
+.hero-img-panel {
+background-size: cover;
+background-position: center;
+position: relative;
+overflow: hidden;
+}
+
+.hero-img-panel::after {
+content: ‘’;
+position: absolute; inset: 0;
+background: linear-gradient(to right, rgba(26,24,20,0.6), transparent);
+}
+
+.hero-img-top {
+background-image: url(‘https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80’);
+}
+
+.hero-img-bottom {
+background-image: url(‘https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80’);
+}
+
+.hero-stat-badge {
+position: absolute;
+bottom: 2rem; left: 2.5rem; z-index: 2;
+background: var(–yellow);
+color: var(–dark);
+padding: 1rem 1.5rem;
+border-radius: 6px;
+}
+
+.hero-stat-badge .big { font-family: ‘Bebas Neue’, sans-serif; font-size: 2.8rem; line-height: 1; }
+.hero-stat-badge .label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ─── SERVICES STRIP ─── */
+.services-strip {
+background: var(–dark);
+padding: 0;
+overflow: hidden;
+}
+
+.scroll-ticker {
+display: flex;
+white-space: nowrap;
+animation: ticker 22s linear infinite;
+border-top: 1px solid rgba(232,200,74,0.2);
+border-bottom: 1px solid rgba(232,200,74,0.2);
+}
+
+.scroll-ticker span {
+padding: 0.9rem 2rem;
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 1.1rem;
+letter-spacing: 0.08em;
+color: var(–yellow);
+}
+
+.scroll-ticker span.dot {
+color: var(–rust);
+padding: 0.9rem 0;
+}
+
+@keyframes ticker {
+0% { transform: translateX(0); }
+100% { transform: translateX(-50%); }
+}
+
+/* ─── SERVICES GRID ─── */
+.services {
+padding: 6rem 4rem;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.section-label {
+font-size: 0.72rem;
+font-weight: 600;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: var(–rust);
+margin-bottom: 0.5rem;
+}
+
+.section-title {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(2.2rem, 4vw, 3.5rem);
+color: #111;
+line-height: 1;
+margin-bottom: 3.5rem;
+}
+
+.services-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 1.5px;
+background: var(–border);
+border: 1.5px solid var(–border);
+border-radius: 8px;
+overflow: hidden;
+}
+
+.service-card {
+background: var(–white);
+padding: 2rem 1.75rem;
+transition: background 0.2s;
+cursor: default;
+}
+
+.service-card:hover { background: var(–dark); }
+
+.service-card:hover .svc-icon,
+.service-card:hover .svc-name,
+.service-card:hover .svc-desc { color: var(–white); }
+
+.service-card:hover .svc-tag { background: var(–yellow); color: var(–dark); }
+
+.svc-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+.svc-name {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 1.4rem;
+letter-spacing: 0.03em;
+color: var(–dark);
+margin-bottom: 0.5rem;
+transition: color 0.2s;
+}
+
+.svc-desc {
+font-size: 0.875rem;
+color: #555;
+line-height: 1.5;
+transition: color 0.2s;
+margin-bottom: 1rem;
+}
+
+.svc-tag {
+display: inline-block;
+font-size: 0.65rem;
+font-weight: 600;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+padding: 0.25rem 0.7rem;
+border-radius: 100px;
+background: rgba(196,75,43,0.12);
+color: var(–rust);
+transition: background 0.2s, color 0.2s;
+}
+
+/* ─── AREA BANNER ─── */
+.area-banner {
+background: var(–yellow);
+padding: 1.5rem 4rem;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 3rem;
+flex-wrap: wrap;
+}
+
+.area-banner .area-label {
+font-size: 0.72rem;
+font-weight: 600;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(–dark);
+}
+
+.area-banner .cities {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 1.8rem;
+color: var(–dark);
+letter-spacing: 0.06em;
+}
+
+/* ─── AI QUOTE ─── */
+.ai-quote {
+background: var(–dark);
+padding: 6rem 4rem;
+}
+
+.ai-quote-inner {
+max-width: 860px;
+margin: 0 auto;
+}
+
+.ai-quote .section-label { color: var(–yellow); }
+.ai-quote .section-title { color: var(–white); margin-bottom: 1rem; }
+
+.ai-quote-sub {
+color: rgba(245,242,235,0.75);
+margin-bottom: 3rem;
+font-size: 0.95rem;
+font-weight: 300;
+}
+
+.quote-box {
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(232,200,74,0.2);
+border-radius: 10px;
+overflow: hidden;
+}
+
+.quote-upload-area {
+padding: 3rem;
+text-align: center;
+border-bottom: 1px solid rgba(232,200,74,0.12);
+}
+
+.upload-label {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 1rem;
+cursor: pointer;
+}
+
+.upload-icon {
+width: 64px; height: 64px;
+border: 2px dashed rgba(232,200,74,0.4);
+border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+font-size: 1.8rem;
+transition: border-color 0.2s;
+}
+
+.upload-label:hover .upload-icon { border-color: var(–yellow); }
+
+.upload-text { color: rgba(245,242,235,0.85); font-size: 0.9rem; }
+.upload-text strong { color: var(–yellow); }
+
+#photo-input { display: none; }
+
+.preview-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 8px;
+padding: 1rem 3rem;
+}
+
+.preview-item {
+aspect-ratio: 4/3;
+border-radius: 6px;
+overflow: hidden;
+position: relative;
+background: rgba(255,255,255,0.05);
+}
+
+.preview-item img {
+width: 100%; height: 100%;
+object-fit: cover;
+}
+
+.preview-item .remove-btn {
+position: absolute; top: 4px; right: 4px;
+background: rgba(196,75,43,0.85);
+border: none; cursor: pointer;
+color: white; border-radius: 50%;
+width: 22px; height: 22px;
+font-size: 0.7rem;
+display: flex; align-items: center; justify-content: center;
+}
+
+.quote-service-select {
+padding: 1.5rem 3rem;
+border-bottom: 1px solid rgba(232,200,74,0.12);
+}
+
+.quote-service-select label {
+display: block;
+color: rgba(245,242,235,0.85);
+font-size: 0.8rem;
+font-weight: 500;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+margin-bottom: 0.75rem;
+}
+
+.service-chips {
+display: flex; flex-wrap: wrap; gap: 0.5rem;
+}
+
+.service-chip {
+padding: 0.4rem 1rem;
+border-radius: 100px;
+border: 1px solid rgba(232,200,74,0.25);
+background: transparent;
+color: rgba(245,242,235,0.6);
+font-size: 0.82rem;
+cursor: pointer;
+font-family: ‘DM Sans’, sans-serif;
+transition: all 0.2s;
+}
+
+.service-chip.active, .service-chip:hover {
+background: var(–yellow);
+border-color: var(–yellow);
+color: var(–dark);
+font-weight: 600;
+}
+
+.quote-contact {
+padding: 1.5rem 3rem;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1rem;
+}
+
+.quote-contact input, .quote-contact select {
+background: rgba(255,255,255,0.06);
+border: 1px solid rgba(232,200,74,0.2);
+border-radius: 6px;
+padding: 0.7rem 1rem;
+color: var(–white);
+font-family: ‘DM Sans’, sans-serif;
+font-size: 0.9rem;
+width: 100%;
+}
+
+.quote-contact input::placeholder { color: rgba(245,242,235,0.35); }
+.quote-contact input:focus, .quote-contact select:focus {
+outline: none;
+border-color: var(–yellow);
+}
+
+.quote-contact select { color: rgba(245,242,235,0.6); }
+.quote-contact select option { background: var(–dark); }
+
+.quote-submit-row {
+padding: 1.5rem 3rem 2rem;
+}
+
+.btn-quote {
+width: 100%;
+background: var(–yellow);
+color: var(–dark);
+border: none;
+padding: 1rem;
+border-radius: 6px;
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 1.3rem;
+letter-spacing: 0.06em;
+cursor: pointer;
+transition: background 0.2s;
+}
+
+.btn-quote:hover { background: var(–dark-yellow); }
+.btn-quote:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.quote-result {
+margin: 0 3rem 2rem;
+padding: 1.5rem;
+background: rgba(232,200,74,0.08);
+border: 1px solid rgba(232,200,74,0.3);
+border-radius: 8px;
+display: none;
+}
+
+.quote-result.visible { display: block; }
+
+.quote-result h3 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 1.4rem;
+color: var(–yellow);
+margin-bottom: 0.75rem;
+letter-spacing: 0.04em;
+}
+
+.quote-result p {
+color: rgba(245,242,235,0.8);
+font-size: 0.875rem;
+line-height: 1.7;
+}
+
+.quote-result .estimate-range {
+display: inline-block;
+background: var(–yellow);
+color: var(–dark);
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 2rem;
+padding: 0.3rem 1rem;
+border-radius: 4px;
+margin: 0.75rem 0;
+letter-spacing: 0.04em;
+}
+
+.loading-dots {
+display: inline-flex; gap: 4px; align-items: center;
+}
+
+.loading-dots span {
+width: 6px; height: 6px;
+background: var(–yellow);
+border-radius: 50%;
+animation: dot-pulse 1.2s infinite;
+}
+
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dot-pulse {
+0%, 80%, 100% { opacity: 0.3; transform: scale(0.7); }
+40% { opacity: 1; transform: scale(1); }
+}
+
+/* ─── WHY US ─── */
+.why-us {
+padding: 6rem 4rem;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.why-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 4rem;
+align-items: center;
+}
+
+.why-text h2 { margin-bottom: 2rem; }
+
+.promise-list {
+list-style: none;
+display: flex;
+flex-direction: column;
+gap: 1.5rem;
+}
+
+.promise-item {
+display: flex;
+gap: 1rem;
+align-items: flex-start;
+}
+
+.promise-num {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 2rem;
+color: var(–yellow);
+line-height: 1;
+min-width: 2.5rem;
+}
+
+.promise-content h4 {
+font-size: 1rem;
+font-weight: 700;
+color: #111;
+margin-bottom: 0.2rem;
+}
+
+.promise-content p {
+font-size: 0.875rem;
+color: #555;
+line-height: 1.5;
+}
+
+.why-visual {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1.5px;
+border-radius: 8px;
+overflow: hidden;
+background: var(–border);
+height: 420px;
+}
+
+.why-img {
+background-size: cover;
+background-position: center;
+position: relative;
+}
+
+.why-img:first-child { grid-row: span 2; }
+
+.why-img-1 { background-image: url(‘https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600&q=80’); }
+.why-img-2 { background-image: url(‘https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=400&q=80’); }
+.why-img-3 { background-image: url(‘https://images.unsplash.com/photo-1591955506264-3f5a6834570a?w=400&q=80’); }
+
+/* ─── TESTIMONIALS ─── */
+.testimonials {
+background: var(–dark);
+padding: 6rem 4rem;
+}
+
+.testimonials .section-label { color: var(–yellow); }
+.testimonials .section-title { color: var(–white); margin-bottom: 3rem; }
+
+.testimonials-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 1.5rem;
+max-width: 1100px;
+margin: 0 auto;
+}
+
+.testimonial-card {
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(232,200,74,0.12);
+border-radius: 8px;
+padding: 1.75rem;
+}
+
+.stars { color: var(–yellow); font-size: 0.85rem; margin-bottom: 1rem; }
+
+.testimonial-text {
+color: rgba(245,242,235,0.88);
+font-size: 0.9rem;
+line-height: 1.65;
+margin-bottom: 1.25rem;
+font-weight: 300;
+font-style: italic;
+}
+
+.testimonial-author {
+font-size: 0.8rem;
+font-weight: 600;
+color: var(–yellow);
+letter-spacing: 0.04em;
+text-transform: uppercase;
+}
+
+.testimonial-loc { color: rgba(245,242,235,0.45); font-size: 0.75rem; font-weight: 400; text-transform: none; letter-spacing: 0; }
+
+/* ─── CTA BANNER ─── */
+.cta-section {
+padding: 6rem 4rem;
+text-align: center;
+background: var(–rust);
+position: relative;
+overflow: hidden;
+}
+
+.cta-section::before {
+content: ‘FREE QUOTE’;
+position: absolute;
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 18rem;
+color: rgba(0,0,0,0.07);
+top: 50%; left: 50%;
+transform: translate(-50%, -50%);
+white-space: nowrap;
+letter-spacing: 0.04em;
+pointer-events: none;
+}
+
+.cta-section h2 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(2.5rem, 5vw, 4.5rem);
+color: var(–white);
+line-height: 1;
+margin-bottom: 1rem;
+position: relative;
+}
+
+.cta-section p {
+color: rgba(245,242,235,0.8);
+font-size: 1.1rem;
+margin-bottom: 2.5rem;
+position: relative;
+}
+
+.cta-btns {
+display: flex;
+gap: 1rem;
+justify-content: center;
+flex-wrap: wrap;
+position: relative;
+}
+
+.btn-white {
+background: var(–white);
+color: var(–rust);
+padding: 0.9rem 2.5rem;
+border-radius: 4px;
+font-weight: 700;
+text-decoration: none;
+font-size: 0.95rem;
+transition: background 0.2s;
+}
+
+.btn-white:hover { background: #fff; }
+
+.btn-dark-outline {
+border: 2px solid var(–white);
+color: var(–white);
+padding: 0.9rem 2.5rem;
+border-radius: 4px;
+font-weight: 600;
+text-decoration: none;
+font-size: 0.95rem;
+transition: background 0.2s;
+}
+
+.btn-dark-outline:hover { background: rgba(255,255,255,0.1); }
+
+/* ─── FOOTER ─── */
+footer {
+background: var(–dark);
+padding: 3rem 4rem;
+border-top: 3px solid var(–yellow);
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 1.5rem;
+}
+
+.footer-logo {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 1.4rem;
+color: var(–yellow);
+}
+
+.footer-logo span { color: var(–white); }
+
+.footer-links {
+display: flex; gap: 2rem;
+list-style: none;
+}
+
+.footer-links a {
+color: rgba(245,242,235,0.6);
+text-decoration: none;
+font-size: 0.8rem;
+transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(–yellow); }
+
+.footer-copy {
+color: rgba(245,242,235,0.45);
+font-size: 0.75rem;
+}
+
+/* ─── CHATBASE WIDGET ─── */
+#chatbase-bubble-button {
+z-index: 9999 !important;
+}
+
+/* ─── PHONE CTA FLOAT ─── */
+.phone-float {
+position: fixed;
+bottom: 100px;
+right: 1.5rem;
+z-index: 998;
+background: var(–rust);
+color: var(–white);
+padding: 0.6rem 1rem;
+border-radius: 100px;
+font-size: 0.85rem;
+font-weight: 600;
+text-decoration: none;
+display: flex; align-items: center; gap: 0.4rem;
+box-shadow: 0 4px 20px rgba(196,75,43,0.4);
+transition: background 0.2s;
+animation: slideIn 1s ease 0.5s both;
+}
+
+.phone-float:hover { background: #a83920; }
+
+@keyframes slideIn {
+from { transform: translateX(120px); opacity: 0; }
+to { transform: translateX(0); opacity: 1; }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+.hero { grid-template-columns: 1fr; min-height: auto; }
+.hero-visual { min-height: 300px; }
+.hero-text { padding: 3rem 1.5rem; }
+.services { padding: 4rem 1.5rem; }
+.ai-quote { padding: 4rem 1.5rem; }
+.quote-upload-area, .quote-service-select, .quote-contact, .quote-submit-row, .quote-result { padding-left: 1.5rem; padding-right: 1.5rem; }
+.why-us { padding: 4rem 1.5rem; }
+.why-grid { grid-template-columns: 1fr; }
+.testimonials { padding: 4rem 1.5rem; }
+.cta-section { padding: 4rem 1.5rem; }
+footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+nav { padding: 0.75rem 1.25rem; }
+.nav-links { display: none; }
+.area-banner { padding: 1.25rem 1.5rem; }
+.quote-contact { grid-template-columns: 1fr; }
+.preview-grid { grid-template-columns: repeat(2, 1fr); padding: 1rem 1.5rem; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+
+<nav>
+  <div class="nav-logo">Centex <span>Work Done Right</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#quote">Free Quote</a></li>
+    <li><a href="#about">Why Us</a></li>
+    <li><a href="#quote" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- ─── PHONE FLOAT ─── -->
+
+<a href="tel:2548675309" class="phone-float">📞 Call Now</a>
+
+<!-- ─── HERO ─── -->
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">Waco &amp; Temple, TX</div>
+    <h1>Your Property.<br><em>Done Right.</em></h1>
+    <p class="hero-sub">Fast, reliable exterior work — junk removal, lawn care, gutter cleaning, exterior refreshes, and more. Free quotes, same-week scheduling.</p>
+    <div class="hero-btns">
+      <a href="#quote" class="btn-primary">📷 Get Free Quote</a>
+      <a href="#services" class="btn-outline">See All Services</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-image-stack">
+      <div class="hero-img-panel hero-img-top"></div>
+      <div class="hero-img-panel hero-img-bottom">
+        <div class="hero-stat-badge">
+          <div class="big">48hr</div>
+          <div class="label">Avg. Quote Turnaround</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SCROLLING STRIP ─── -->
+
+<div class="services-strip">
+  <div class="scroll-ticker" aria-hidden="true">
+    <span>Junk Removal</span><span class="dot"> ◆ </span>
+    <span>Lawn Care</span><span class="dot"> ◆ </span>
+    <span>Gutter Cleaning</span><span class="dot"> ◆ </span>
+    <span>Exterior Refresh</span><span class="dot"> ◆ </span>
+    <span>Haul Away</span><span class="dot"> ◆ </span>
+    <span>Central Texas</span><span class="dot"> ◆ </span>
+    <!-- duplicate for seamless loop -->
+    <span>Junk Removal</span><span class="dot"> ◆ </span>
+    <span>Lawn Care</span><span class="dot"> ◆ </span>
+    <span>Gutter Cleaning</span><span class="dot"> ◆ </span>
+    <span>Exterior Refresh</span><span class="dot"> ◆ </span>
+    <span>Haul Away</span><span class="dot"> ◆ </span>
+    <span>Central Texas</span><span class="dot"> ◆ </span>
+  </div>
+</div>
+
+<!-- ─── SERVICES ─── -->
+
+<section class="services" id="services">
+  <div class="section-label">What We Do</div>
+  <h2 class="section-title">Services Built for<br>Central Texas</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="svc-icon">🗑️</div>
+      <div class="svc-name">Junk Removal</div>
+      <p class="svc-desc">Furniture, appliances, yard waste, construction debris — we load it, haul it, done.</p>
+      <span class="svc-tag">Same Day Avail.</span>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">🌿</div>
+      <div class="svc-name">Lawn Care</div>
+      <p class="svc-desc">Mowing, edging, trimming, blowing. One-time or recurring. Your neighbors will notice.</p>
+      <span class="svc-tag">Recurring Plans</span>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">🏠</div>
+      <div class="svc-name">Exterior Refresh</div>
+      <p class="svc-desc">Full curb appeal overhaul — trim, haul, detail, and clean. Ready to sell or just proud to own.</p>
+      <span class="svc-tag">Package Deal</span>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">🍂</div>
+      <div class="svc-name">Gutter Cleaning</div>
+      <p class="svc-desc">Clogged gutters cause real damage. We clear them out fast, with photos so you know it's done right.</p>
+      <span class="svc-tag">With Photo Proof</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── AREA BANNER ─── -->
+
+<div class="area-banner">
+  <span class="area-label">Proudly Serving</span>
+  <span class="cities">Waco · Temple · Central Texas</span>
+</div>
+
+<!-- ─── AI QUOTE ─── -->
+
+<section class="ai-quote" id="quote">
+  <div class="ai-quote-inner">
+    <div class="section-label">Instant Estimate</div>
+    <h2 class="section-title" style="color:var(--white);">Drop Photos.<br>Get a Free Quote.</h2>
+    <p class="ai-quote-sub">Upload photos of your space and we'll get you a quote fast. No phone tag, no waiting.</p>
+
+```
+<div class="quote-box">
+  <div class="quote-upload-area" id="upload-area">
+    <label class="upload-label" for="photo-input">
+      <div class="upload-icon">📷</div>
+      <div class="upload-text"><strong>Click to upload photos</strong> or drag &amp; drop<br>JPG, PNG, HEIC — up to 5 photos</div>
+    </label>
+    <input type="file" id="photo-input" accept="image/*" multiple>
+  </div>
+
+  <div class="preview-grid" id="preview-grid" style="display:none"></div>
+
+  <div class="quote-service-select">
+    <label>What service do you need?</label>
+    <div class="service-chips">
+      <button class="service-chip active" data-svc="Junk Removal">Junk Removal</button>
+      <button class="service-chip" data-svc="Lawn Care">Lawn Care</button>
+      <button class="service-chip" data-svc="Exterior Refresh">Exterior Refresh</button>
+      <button class="service-chip" data-svc="Gutter Cleaning">Gutter Cleaning</button>
+    </div>
+  </div>
+
+  <div class="quote-contact">
+    <input type="text" id="q-name" placeholder="Your name">
+    <input type="tel" id="q-phone" placeholder="Phone number">
+    <input type="text" id="q-city" placeholder="City (Waco, Temple, etc.)">
+    <select id="q-timing">
+      <option value="" disabled selected>When do you need it?</option>
+      <option>ASAP</option>
+      <option>This week</option>
+      <option>Within 2 weeks</option>
+      <option>Just getting a quote</option>
+    </select>
+  </div>
+
+  <div class="quote-result" id="quote-result">
+    <h3>⚡ Your Estimate</h3>
+    <div id="result-content"></div>
+  </div>
+
+  <div class="quote-submit-row">
+    <button class="btn-quote" id="quote-btn" onclick="runQuote()">GET MY FREE ESTIMATE →</button>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ─── WHY US ─── -->
+
+<section class="why-us" id="about">
+  <div class="why-grid">
+    <div class="why-text">
+      <div class="section-label">Our Promise</div>
+      <h2 class="section-title">Work Done Right.<br>Every Time.</h2>
+      <ul class="promise-list">
+        <li class="promise-item">
+          <span class="promise-num">01</span>
+          <div class="promise-content">
+            <h4>Free Quotes, No Pressure</h4>
+            <p>You'll have your estimate before we ever show up. No surprise charges, no upselling.</p>
+          </div>
+        </li>
+        <li class="promise-item">
+          <span class="promise-num">02</span>
+          <div class="promise-content">
+            <h4>Same-Week Scheduling</h4>
+            <p>Central Texas summers don't wait. Neither do we — most jobs scheduled within 2–3 days.</p>
+          </div>
+        </li>
+        <li class="promise-item">
+          <span class="promise-num">03</span>
+          <div class="promise-content">
+            <h4>Local & Accountable</h4>
+            <p>We live and work here. We stand behind everything we do — every time, no exceptions.</p>
+          </div>
+        </li>
+        <li class="promise-item">
+          <span class="promise-num">04</span>
+          <div class="promise-content">
+            <h4>Photo Documentation</h4>
+            <p>Before-and-after photos on every job, sent straight to your phone. Done right, provably.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="why-visual">
+      <div class="why-img why-img-1"></div>
+      <div class="why-img why-img-2"></div>
+      <div class="why-img why-img-3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+
+<section class="testimonials">
+  <div class="section-label" style="text-align:center">What Clients Say</div>
+  <h2 class="section-title" style="text-align:center">Central Texas Trusts Us</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"They showed up the next day, pressure washed my entire driveway and back patio, and it looked brand new. Sent me before/after photos too. Couldn't believe the price."</p>
+      <div class="testimonial-author">Marcus T. <span class="testimonial-loc">— Waco area</span></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Had a garage full of old furniture from my mom's house. They came out same week, took everything, swept up behind themselves. Quick, professional, and fair."</p>
+      <div class="testimonial-author">Diane R. <span class="testimonial-loc">— Temple area</span></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Hired them for a full exterior refresh before listing my house. Realtor said it was the fastest sale in the neighborhood in months. Worth every dollar."</p>
+      <div class="testimonial-author">James & Sandra K. <span class="testimonial-loc">— Central Texas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+
+<section class="cta-section">
+  <h2>Ready to Get It Done?</h2>
+  <p>Fast quotes. Real people. Work you'll brag about to your neighbors.</p>
+  <div class="cta-btns">
+    <a href="#quote" class="btn-white">📷 Upload Photos & Get Quote</a>
+    <a href="tel:2548675309" class="btn-dark-outline">📞 Call Us Now</a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+
+<footer>
+  <div class="footer-logo">Centex <span>Work Done Right</span></div>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#quote">Free Quote</a></li>
+    <li><a href="tel:2548675309">Call Us</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 Centex Work Done Right · We live here, we work here, we stand behind it.</div>
+</footer>
+
+<!-- ─── CHATBASE EMBED ─── -->
+
+<!-- 
+  SETUP INSTRUCTIONS:
+  1. Go to chatbase.co and create a free account
+  2. Create a new chatbot for your business
+  3. Replace "YOUR_CHATBOT_ID" below with your actual Chatbase bot ID
+  4. The chat bubble will appear bottom-right automatically
+-->
+
+<script>
+  window.chatbaseConfig = {
+    chatbotId: "YOUR_CHATBOT_ID",
+  }
+</script>
+
+<script
+  src="https://www.chatbase.co/embed.min.js"
+  id="YOUR_CHATBOT_ID"
+  defer>
+</script>
+
+<!-- ─── APP LOGIC ─── -->
+
+<script>
+  // ── Service chips
+  document.querySelectorAll('.service-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.service-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  });
+
+  // ── Photo upload
+  const photoInput = document.getElementById('photo-input');
+  const previewGrid = document.getElementById('preview-grid');
+  let uploadedFiles = [];
+
+  photoInput.addEventListener('change', e => {
+    const files = Array.from(e.target.files).slice(0, 5);
+    uploadedFiles = files;
+    renderPreviews();
+  });
+
+  // Drag and drop
+  const uploadArea = document.getElementById('upload-area');
+  uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.style.borderColor = '#e8c84a'; });
+  uploadArea.addEventListener('dragleave', () => { uploadArea.style.borderColor = ''; });
+  uploadArea.addEventListener('drop', e => {
+    e.preventDefault();
+    uploadArea.style.borderColor = '';
+    const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/')).slice(0, 5);
+    uploadedFiles = files;
+    renderPreviews();
+  });
+
+  function renderPreviews() {
+    previewGrid.innerHTML = '';
+    if (uploadedFiles.length === 0) { previewGrid.style.display = 'none'; return; }
+    previewGrid.style.display = 'grid';
+    uploadedFiles.forEach((file, i) => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const item = document.createElement('div');
+        item.className = 'preview-item';
+        item.innerHTML = `<img src="${ev.target.result}" alt="Photo ${i+1}"><button class="remove-btn" onclick="removePhoto(${i})">✕</button>`;
+        previewGrid.appendChild(item);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function removePhoto(i) {
+    uploadedFiles.splice(i, 1);
+    renderPreviews();
+  }
+
+  // ── AI Quote
+  async function runQuote() {
+    const btn = document.getElementById('quote-btn');
+    const resultBox = document.getElementById('quote-result');
+    const resultContent = document.getElementById('result-content');
+    const service = document.querySelector('.service-chip.active')?.dataset.svc || 'General Service';
+    const name = document.getElementById('q-name').value || 'there';
+    const city = document.getElementById('q-city').value || 'your area';
+    const timing = document.getElementById('q-timing').value || 'soon';
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="loading-dots"><span></span><span></span><span></span></span> Getting your quote...';
+    resultBox.classList.remove('visible');
+
+    try {
+      let prompt = '';
+      let messages = [];
+
+      if (uploadedFiles.length > 0) {
+        // Build multimodal message with images
+        const imageContents = await Promise.all(uploadedFiles.map(async file => {
+          const b64 = await toBase64(file);
+          return {
+            type: 'image',
+            source: { type: 'base64', media_type: file.type || 'image/jpeg', data: b64 }
+          };
+        }));
+
+        imageContents.push({
+          type: 'text',
+          text: `You are a pricing estimator for Centex Work Done Right, a professional exterior home service company in Waco/Temple, Texas. The customer wants: ${service}. They're in ${city} and need it ${timing}.
+
+Look at these property photos and provide:
+1. A realistic price RANGE for the requested service (low-high in USD)
+2. 2-3 specific observations about what you see in the photos that affect the estimate
+3. Any scope notes or caveats
+4. A brief friendly closing line that says we'll follow up with them soon
+
+Format your response in this exact JSON format (no markdown, no backticks):
+{"range":"$X - $Y","observations":["obs1","obs2","obs3"],"notes":"any scope notes","next":"brief friendly closing line"}`
+        });
+
+        messages = [{ role: 'user', content: imageContents }];
+      } else {
+        messages = [{
+          role: 'user',
+          content: `You are a pricing estimator for Centex Work Done Right, a professional exterior home service company in Waco/Temple, Texas. The customer wants: ${service}. They're in ${city} and need it ${timing}. No photos were provided.
+
+Give a general price range based on typical residential properties in Central Texas.
+Format your response in this exact JSON format (no markdown, no backticks):
+{"range":"$X - $Y","observations":["No photos — estimate based on typical residential job","Range may vary based on property size and condition","Upload photos for a more accurate estimate"],"notes":"Actual price depends on property size, condition, and access.","next":"We'll follow up with you soon to confirm the details!"}`
+        }];
+      }
+
+      const resp = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          messages
+        })
+      });
+
+      const data = await resp.json();
+      const raw = data.content?.map(c => c.text || '').join('') || '';
+      
+      let parsed;
+      try {
+        const clean = raw.replace(/```json|```/g, '').trim();
+        parsed = JSON.parse(clean);
+      } catch {
+        parsed = {
+          range: '$150 - $450',
+          observations: ['Could not parse detailed analysis', 'Please try again or call us directly'],
+          notes: 'General estimate for Central Texas residential property.',
+          next: 'Call us at (254) 867-5309 and we\'ll get you sorted quickly!'
+        };
+      }
+
+      resultContent.innerHTML = `
+        <div class="estimate-range">${parsed.range}</div>
+        <p style="margin-bottom:0.75rem; font-size:0.82rem; color:rgba(245,242,235,0.5)">Estimated range for ${service} in ${city}</p>
+        ${parsed.observations?.length ? `<ul style="margin: 0.75rem 0; padding-left: 1.25rem; color: rgba(245,242,235,0.75); font-size:0.875rem; line-height:1.8;">
+          ${parsed.observations.map(o => `<li>${o}</li>`).join('')}
+        </ul>` : ''}
+        ${parsed.notes ? `<p style="font-size:0.8rem; color:rgba(245,242,235,0.5); margin: 0.5rem 0; border-top: 1px solid rgba(255,255,255,0.08); padding-top:0.75rem">⚠️ ${parsed.notes}</p>` : ''}
+        <p style="color: var(--yellow); font-weight: 500; margin-top:0.75rem; font-size:0.9rem">✅ ${parsed.next || 'A team member will follow up within a few hours!'}</p>
+      `;
+
+      resultBox.classList.add('visible');
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    } catch (err) {
+      resultContent.innerHTML = `<p style="color:rgba(245,242,235,0.7)">Something went wrong analyzing your photos. Please call us directly at <strong style="color:var(--yellow)">(254) 867-5309</strong> and we'll get you a quote fast.</p>`;
+      resultBox.classList.add('visible');
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = 'GET MY FREE ESTIMATE →';
+  }
+
+  function toBase64(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result.split(',')[1]);
+      r.onerror = rej;
+      r.readAsDataURL(file);
+    });
+  }
+</script>
+
+</body>
+</html>
